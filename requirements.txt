@@ -1,0 +1,4 @@
+# Optional experiment controls. The bridge itself uses the Python standard
+# library plus the dependencies installed with the pinned BlueSky checkout.
+pynput>=1.8.1,<2
+

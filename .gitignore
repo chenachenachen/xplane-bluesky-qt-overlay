@@ -1,0 +1,46 @@
+# Build output
+build/
+*.dSYM/
+compile_commands.json
+src/qt/Makefile*
+src/qt/.qmake.stash
+src/qt/*.o
+src/qt/moc_*.cpp
+src/qt/moc_*.h
+src/qt/ui_*.h
+src/qt/*.app/
+src/qt/debug/
+src/qt/release/
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Downloaded third-party software
+third_party/
+
+# Runtime and evaluation output
+output/
+logs/
+screenshots/
+scenarios/generated/
+*.log
+*_log.csv
+
+# Local IDE / OS files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+*.user
+*.user.*
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+settings.local.cfg

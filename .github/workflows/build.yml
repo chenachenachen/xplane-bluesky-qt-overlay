@@ -1,0 +1,30 @@
+name: Build and syntax checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential qt5-qmake qtbase5-dev
+
+      - name: Build Qt overlay
+        run: |
+          mkdir build
+          cd build
+          qmake ../src/qt/xplane-bluesky-qt-overlay.pro
+          make --jobs 2
+
+      - name: Check Python and shell syntax
+        run: |
+          python3 -m compileall -q src/python
+          python3 -m unittest discover -s tests
+          bash -n scripts/setup_dependencies.sh
+          bash -n scripts/start_collaboration_stack.sh
