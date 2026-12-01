@@ -7,7 +7,7 @@ A real-time visualization and simulator integration system developed as part of 
 
 The system integrates independent simulation environments, processes distributed aircraft state data, and transforms complex traffic information into spatially aligned predictive visualization.
 
-![System Overview](docs/system-overview.jpeg)
+![System Overview](docs/images/system-overview.jpeg)
 
 *Predictive traffic visualization integrated into the X-Plane 12 simulator environment.*
 
@@ -81,11 +81,11 @@ See [Architecture Documentation](docs/architecture.md) for component responsibil
 
 A transparent Qt overlay presents context-dependent traffic information directly within the simulated external view.
 
-![Multi-aircraft Visualization](docs/ConditionC.jpeg)
+![Multi-aircraft Visualization](docs/images/ConditionC.jpeg)
 
 | Predictive Trackline | Predictive Tunnel |
 | --- | --- |
-| ![Trackline](docs/Trackline_Caution.png) | ![Tunnel](docs/Tunnel_Warning.png) |
+| ![Trackline](docs/images/Trackline_Caution.png) | ![Tunnel](docs/images/Tunnel_Warning.png) |
 | Projected traffic movement | Spatial conflict visualization |
 
 Visual representations include traffic symbols, spatial data labels, predictive tracklines, directional indicators and graded threat cues.
@@ -103,7 +103,7 @@ The prototype was evaluated through performance measurements, controlled traffic
 
 | Rendering Scalability | Latency Distribution |
 | --- | --- |
-| ![FPS](docs/fps_curve.png) | ![Latency](docs/latency_distribution.png) |
+| ![FPS](docs/images/fps_curve.png) | ![Latency](docs/images/latency_distribution.png) |
 
 These results describe the evaluated research configuration and are not general performance guarantees.
 
