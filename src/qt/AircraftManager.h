@@ -44,6 +44,7 @@ public:
     QMap<QString, AircraftData> getAllAircraft() const { return m_aircrafts; }
     AircraftData* getOwnship() { return &m_ownship; }
     void updateAircraft(const QString &callsign, const AircraftData &data);
+    void removeStaleAircraft(qint64 nowMs);
     void updateOwnshipPosition(double lat, double lon, double alt,
                                 double heading, double speed,
                                 double pitch = 0, double roll = 0, double vs = 0,
