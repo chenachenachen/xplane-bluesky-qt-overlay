@@ -1,35 +1,61 @@
 #include "AircraftManager.h"
+#include <QStringList>
 #include <QDebug>
 #include <QTimer>
 #include <QDateTime>
 
+
 AircraftManager::AircraftManager(QObject *parent)
-    : QObject(parent) {
+    : QObject(parent)
+{
     m_ownship.isOwnship = true;
     m_ownship.callsign = "OWN001";
+
     qDebug() << "AircraftManager: Initialized";
 
-    // Remove tracks that have stopped arriving from the bridge.
     QTimer *gcTimer = new QTimer(this);
+
     connect(gcTimer, &QTimer::timeout, this, [this]() {
-        qint64 now = QDateTime::currentMSecsSinceEpoch();
-        QStringList staleKeys;
-        
-        for (auto it = m_aircrafts.begin(); it != m_aircrafts.end(); ++it) {
-            if (!it.value().isOwnship && (now - it.value().lastUpdateMs > 1000)) {
-                staleKeys.append(it.key());
-            }
-        }
-        
-        if (!staleKeys.isEmpty()) {
-            for (const QString &key : staleKeys) {
-                qDebug() << "AircraftManager: GC removed stale ghost aircraft ->" << key;
-                m_aircrafts.remove(key);
-            }
-            emit aircraftUpdated(""); 
-        }
+        removeStaleAircraft(
+            QDateTime::currentMSecsSinceEpoch()
+        );
     });
+
     gcTimer->start(500);
+}
+
+
+void AircraftManager::removeStaleAircraft(qint64 nowMs)
+{
+    constexpr qint64 staleTimeoutMs = 1000;
+
+    QStringList staleKeys;
+
+    for (auto it = m_aircrafts.cbegin();
+         it != m_aircrafts.cend();
+         ++it)
+    {
+        const AircraftData &aircraft = it.value();
+
+        if (!aircraft.isOwnship &&
+            nowMs - aircraft.lastUpdateMs > staleTimeoutMs)
+        {
+            staleKeys.append(it.key());
+        }
+    }
+
+    if (staleKeys.isEmpty()) {
+        return;
+    }
+
+    for (const QString &key : staleKeys) {
+        qDebug() << "AircraftManager: Removed stale aircraft"
+                 << key;
+
+        m_aircrafts.remove(key);
+    }
+
+    emit aircraftUpdated("");
 }
 
 void AircraftManager::updateAircraft(const QString &callsign, const AircraftData &data) {

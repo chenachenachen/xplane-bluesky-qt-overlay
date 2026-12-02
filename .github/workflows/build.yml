@@ -22,6 +22,14 @@ jobs:
           qmake ../src/qt/xplane-bluesky-qt-overlay.pro
           make --jobs 2
 
+      - name: Run C++ unit tests
+        run: |
+          mkdir -p build-tests
+          cd build-tests
+          qmake ../tests/qt/test_aircraftmanager.pro
+          make --jobs 2
+          ./test_aircraftmanager
+
       - name: Check Python and shell syntax
         run: |
           python3 -m compileall -q src/python
